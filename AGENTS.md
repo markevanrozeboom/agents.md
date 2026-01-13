@@ -1,43 +1,57 @@
-# AGENTS Guidelines for This Repository
+# AGENTS.md (repo instructions for coding agents)
 
-This repository contains a Next.js application located in the root of this repository. When
-working on the project interactively with an agent (e.g. the Codex CLI) please follow
-the guidelines below so that the development experience – in particular Hot Module
-Replacement (HMR) – continues to work smoothly.
+This repo is a **Next.js 15** website (Pages Router) in the repository root, written in
+**TypeScript + React** and styled with **Tailwind CSS**.
 
-## 1. Use the Development Server, **not** `npm run build`
+## Quick start (local)
 
-* **Always use `npm run dev` (or `pnpm dev`, `yarn dev`, etc.)** while iterating on the
-  application.  This starts Next.js in development mode with hot-reload enabled.
-* **Do _not_ run `npm run build` inside the agent session.**  Running the production
-  build command switches the `.next` folder to production assets which disables hot
-  reload and can leave the development server in an inconsistent state.  If a
-  production build is required, do it outside of the interactive agent workflow.
+1. Install deps (this repo uses **pnpm**):
+   - `pnpm install`
+2. Start the dev server (uses Turbopack):
+   - `pnpm dev`
+3. Open `http://localhost:3000`
 
-## 2. Keep Dependencies in Sync
+## Development workflow rules
 
-If you add or update dependencies remember to:
+### Use the dev server; avoid production builds in-agent
 
-1. Update the appropriate lockfile (`package-lock.json`, `pnpm-lock.yaml`, `yarn.lock`).
-2. Re-start the development server so that Next.js picks up the changes.
+- **Do use** `pnpm dev` while iterating (fast HMR / hot reload).
+- **Do not run** `pnpm build` / `npm run build` inside agent sessions. It writes production
+  artifacts to `.next` which can break or confuse iterative development. If a production
+  build is truly needed, do it outside the interactive workflow.
 
-## 3. Coding Conventions
+### Keep dependencies in sync
 
-* Prefer TypeScript (`.tsx`/`.ts`) for new components and utilities.
-* Co-locate component-specific styles in the same folder as the component when
-  practical.
+- The package manager is **pnpm** (see `packageManager` in `package.json`).
+- If you add/update deps, **commit the updated `pnpm-lock.yaml`**.
+- After dependency changes, restart `pnpm dev` so Next.js picks up the new graph.
 
-## 4. Useful Commands Recap
+## Codebase orientation
 
-| Command            | Purpose                                            |
-| ------------------ | -------------------------------------------------- |
-| `npm run dev`      | Start the Next.js dev server with HMR.             |
-| `npm run lint`     | Run ESLint checks.                                 |
-| `npm run test`     | Execute the test suite (if present).               |
-| `npm run build`    | **Production build – _do not run during agent sessions_** |
+- **Routes/pages**: `pages/` (Pages Router).
+- **UI components**: `components/` (site sections live here).
+- **Icons**: `components/icons/`
+- **Global styles**: `styles/globals.css`
+- **Static assets**: `public/` (favicons, logos, OG image).
 
----
+## Coding conventions (keep diffs small)
 
-Following these practices ensures that the agent-assisted development workflow stays
-fast and dependable.  When in doubt, restart the dev server rather than running the
-production build.
+- Prefer **TypeScript** (`.ts`/`.tsx`) for all new code.
+- Keep components **simple and presentational**; this is mostly a marketing/site repo.
+- Prefer **Tailwind classes** over introducing new global CSS. If you need CSS, keep it
+  scoped/close to the component when practical.
+- Avoid drive-by reformatting or unrelated refactors.
+
+## Checks to run before committing
+
+- `pnpm lint`
+
+There is no test script currently; keep changes compatible with TypeScript/Next conventions.
+
+## Useful commands
+
+| Command | Purpose |
+| --- | --- |
+| `pnpm dev` | Start Next.js dev server (Turbopack). |
+| `pnpm lint` | Run Next.js ESLint checks. |
+| `pnpm build` | Production build (**avoid inside agent sessions**). |
