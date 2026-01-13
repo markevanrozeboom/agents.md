@@ -1,5 +1,4 @@
 import React from "react";
-import ClipboardIcon from "./icons/ClipboardIcon";
 import CopyIcon from "./icons/CopyIcon";
 
 interface CodeExampleProps {
@@ -146,6 +145,19 @@ export default function CodeExample({
   const content = (
     <>
       <div className="relative">
+        {href ? (
+          <a
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`absolute right-12 p-2 rounded-md bg-transparent text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors z-10 cursor-pointer text-xs ${
+              centerVertically ? "top-1/2 -translate-y-1/2" : "top-3"
+            }`}
+            aria-label="View source"
+          >
+            View
+          </a>
+        ) : null}
         <button
           onClick={copyToClipboard}
           className={`absolute right-3 p-2 rounded-md bg-transparent text-gray-800 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors z-10 cursor-pointer ${
